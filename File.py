@@ -32,6 +32,7 @@ if __name__ == '__main__':
         User(users_lines[i])
     show_all_users()
 
+
     current_user = get_first_user()
     if current_user is None:
         print("Ошибка: в базе нет пользователей!")

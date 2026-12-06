@@ -15,6 +15,7 @@ def show_all_users():
 
 class User:
     __user_counter = 1
+
     def __init__(self, name,count_of_orders = 0):
         self.id = User.__user_counter
         self.name = name

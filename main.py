@@ -16,6 +16,7 @@ def make_order(user: User):
     except ValueError as e:
         print(f"\n{e}")
 
+
 if __name__ == '__main__':
     taxi_db = File("taxi.csv")
     cars_lines = taxi_db.get_lines()
