@@ -19,7 +19,6 @@ def get_free_taxi():
     return None
 
 
-
 # вывод всех свободных такси
 def show_all_free_taxi():
     for car in cars:
