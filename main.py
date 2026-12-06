@@ -7,6 +7,7 @@ def make_order(user: User):
         print("У вас уже есть активный заказ!")
         return
 
+
     depart = input("Откуда: ")
     destination = input("Куда: ")
     try:

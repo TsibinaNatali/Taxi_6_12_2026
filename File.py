@@ -27,6 +27,7 @@ if __name__ == '__main__':
     show_all_free_taxi()
 
 
+
     user_db = File("user.csv")
     users_lines = user_db.get_lines()
     for i in range(1, len(users_lines)):

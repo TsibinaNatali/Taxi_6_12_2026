@@ -38,6 +38,7 @@ class User:
     def get_user_count():
         return (User.__user_counter) - 1
 
+
     def create_order(self, depart, destination):
         if not self.order:
             self.order = Order(depart, destination, self.id)
