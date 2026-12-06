@@ -5,14 +5,17 @@ class File:
         self.filename = filename
 
     def get_lines(self):
-        with open(self.filename, 'r', encoding="UTF-8") as file:
-            ls = list()
-            for i in file.readlines():
-                if i.strip():
+        try:
+            with open(self.filename, 'r', encoding="UTF-8") as file:
+                ls = list()
+                for i in file.readlines():
                     ls.append(i.strip())
-            return ls
+                return ls
+        except FileNotFoundError:
+            return []
 
-    def save_lines(self, lines):
+
+    def save_lines(self, lines: list[str]):
         with open(self.filename, 'w', encoding="UTF-8") as file:
             for line in lines:
                 file.write(line + '\n')
@@ -25,6 +28,7 @@ if __name__ == '__main__':
         car = cars_lines[i].split(',')
         Taxi(car[0],car[1],car[2],car[3])
     show_all_free_taxi()
+
 
 
     user_db = File("user.csv")

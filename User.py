@@ -7,6 +7,12 @@ def get_first_user():
     for user in users:
         if user.id == 1:
             return user
+
+
+def get_user_by_id(user_id: int):
+    for user in users:
+        if user.id == user_id:
+            return user
     return None
 
 def show_all_users():
@@ -16,7 +22,7 @@ def show_all_users():
 class User:
     __user_counter = 1
 
-    def __init__(self, name,count_of_orders = 0):
+    def __init__(self, name,count_of_orders=0):
         self.id = User.__user_counter
         self.name = name
         self.__count_of_orders = int(count_of_orders)
@@ -24,11 +30,14 @@ class User:
         User.__user_counter += 1
         users.add(self)
 
+    def __lt__(self, other):
+        return self.id < other.id
+
 
 
 
     def __str__(self):
-        return f"{self.id}: {self.name}| {self.__count_of_orders}"
+        return f"{self.id}: {self.name}| заказов: {self.__count_of_orders}"
 
     @property
     def count_of_orders(self):
@@ -36,7 +45,8 @@ class User:
 
     @staticmethod
     def get_user_count():
-        return (User.__user_counter) - 1
+        return User.__user_counter - 1
+
 
     def create_order(self, depart, destination):
         if not self.order:
