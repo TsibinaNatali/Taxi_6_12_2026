@@ -17,6 +17,7 @@ class File:
             for line in lines:
                 file.write(line + '\n')
 
+
 if __name__ == '__main__':
     taxi_db = File("taxi.csv")
     cars_lines = taxi_db.get_lines()

@@ -10,6 +10,7 @@ def validate_num(num:str):
     return num[1].isdigit() and num[2].isdigit() and num[3].isdigit()
 
 
+
 # поиск свободного такси
 def get_free_taxi():
     for car in cars:
